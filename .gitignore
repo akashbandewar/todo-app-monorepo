@@ -1,0 +1,59 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Java
+**/target/
+**/*.class
+**/mvnw
+**/mvnw.cmd
+**/.mvn/
+
+# Node
+**/node_modules/
+**/npm-debug.log
+**/yarn-error.log
+**/dist/
+**/build/
+
+# Environment
+.env
+application-local.properties
+application-dev.properties
+application-prod.properties
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
+
+# Create docker-compose.yml (optional)
+cat > docker-compose.yml << 'EOF'
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+EOF
+
+# Create README.md
+cat > README.md << 'EOF'
+# Todo App Microservices
+
+A microservices-based todo application with:
+- Service Registry (Eureka)
+- User Service
+- Todo Service
+- API Gateway
+- React Frontend
+EOF
